@@ -40,14 +40,14 @@ function loadState(): GameState {
         && team.score === 0 && team.correctCount === 0 && team.incorrectCount === 0 && team.completedClues === 0);
     const teams = isPreviousDefaultRoster ? defaults.teams : parsed.teams;
     const defaultClues = new Map(defaults.clues.map((clue) => [clue.id, clue]));
-    if (parsed.clues.length !== defaults.clues.length || parsed.clues.some((clue) => !defaultClues.has(clue.id))) {
-      console.warn("The saved crossword has changed. Starting a fresh puzzle with the saved session settings.");
-      return { ...defaults, teams, selectedTeamId: teams[0]?.id ?? null };
-    }
-    let clues = parsed.clues.map((savedClue) => {
-      const base = defaultClues.get(savedClue.id)!;
-      const hints = Array.isArray(savedClue.hints) && savedClue.hints.length === 3
-        ? savedClue.hints as [string, string, string]
+    const savedClues = new Map(parsed.clues.map((clue) => [clue.id, clue]));
+    let clues = defaults.clues.map((base) => {
+      const savedClue = savedClues.get(base.id);
+      if (!savedClue) return base;
+      const hints = Array.isArray(savedClue.hints)
+        && savedClue.hints.length === base.hints.length
+        && savedClue.hints.every((hint) => typeof hint === "string" && hint.trim())
+        ? savedClue.hints
         : base.hints;
       return {
         ...base,
@@ -792,7 +792,7 @@ function HostPage(props: SharedProps & { completed: number; revealed: number; ma
     completed, revealed, maxScore, totalPoints,
   } = props;
   const [editingClueId, setEditingClueId] = useState<string | null>(null);
-  const [draftHints, setDraftHints] = useState<[string, string, string]>(["", "", ""]);
+  const [draftHints, setDraftHints] = useState<string[]>([]);
   const [draftAnswer, setDraftAnswer] = useState("");
   const [editError, setEditError] = useState("");
   const editingClue = state.clues.find((clue) => clue.id === editingClueId) ?? null;
@@ -806,10 +806,10 @@ function HostPage(props: SharedProps & { completed: number; revealed: number; ma
 
   const saveClueEdit = () => {
     if (!editingClue) return;
-    const hints = draftHints.map((hint) => hint.trim()) as [string, string, string];
+    const hints = draftHints.map((hint) => hint.trim());
     const answer = draftAnswer.trim().toUpperCase();
     if (hints.some((hint) => !hint) || !/^[A-Z]+$/.test(answer) || answer.length !== editingClue.answer.length) {
-      setEditError(`Enter all three clue lines and an answer of exactly ${editingClue.answer.length} letters.`);
+      setEditError(`Enter all clue lines and an answer of exactly ${editingClue.answer.length} letters.`);
       return;
     }
     const candidate = state.clues.map((clue) => clue.id === editingClue.id ? { ...clue, hints, answer } : clue);
@@ -914,7 +914,7 @@ function HostPage(props: SharedProps & { completed: number; revealed: number; ma
                 disabled={!selectedClue || selectedClue.revealedHintCount >= selectedClue.hints.length}
                 onClick={() => selectedClue && updateClue(selectedClue.id, (clue) => ({ ...clue, revealedHintCount: Math.min(clue.hints.length, clue.revealedHintCount + 1) }))}
               >
-                {!selectedClue ? "Select a clue" : selectedClue.revealedHintCount >= selectedClue.hints.length ? "All three lines shown" : `Show clue line ${selectedClue.revealedHintCount + 1} of 3`}
+                {!selectedClue ? "Select a clue" : selectedClue.revealedHintCount >= selectedClue.hints.length ? `All ${selectedClue.hints.length} lines shown` : `Show clue line ${selectedClue.revealedHintCount + 1} of ${selectedClue.hints.length}`}
               </button>
               <div className="active-clue-meta"><span>{selectedClue?.difficulty ?? "—"}</span><b>{selectedClue?.points ?? 0} <small>POINTS</small></b></div>
             </div>
@@ -937,9 +937,9 @@ function HostPage(props: SharedProps & { completed: number; revealed: number; ma
         <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setEditingClueId(null); }} onKeyDown={(event) => { if (event.key === "Escape") setEditingClueId(null); }}>
           <section className="confirm-dialog edit-dialog" role="dialog" aria-modal="true" aria-labelledby="edit-title">
             <span className="dialog-star">✳</span><p className="eyebrow">CLUE {editingClue.number} · {editingClue.direction.toUpperCase()}</p><h2 id="edit-title">Edit this clue</h2>
-            <label className="field-label">THREE CLUE LINES · READ ALOUD IN ORDER</label>
+            <label className="field-label">{draftHints.length} CLUE LINES · READ ALOUD IN ORDER</label>
             {draftHints.map((hint, index) => (
-              <textarea key={index} aria-label={`Clue line ${index + 1}`} placeholder={`Clue line ${index + 1}`} value={hint} onChange={(event) => setDraftHints((current) => current.map((line, lineIndex) => lineIndex === index ? event.target.value : line) as [string, string, string])} />
+              <textarea key={index} aria-label={`Clue line ${index + 1}`} placeholder={`Clue line ${index + 1}`} value={hint} onChange={(event) => setDraftHints((current) => current.map((line, lineIndex) => lineIndex === index ? event.target.value : line))} />
             ))}
             <label className="field-label">CORRECT ANSWER · {editingClue.answer.length} LETTERS</label><input value={draftAnswer} maxLength={editingClue.answer.length} onChange={(event) => setDraftAnswer(event.target.value.toUpperCase())} />
             {editError && <p className="edit-error" role="alert">{editError}</p>}

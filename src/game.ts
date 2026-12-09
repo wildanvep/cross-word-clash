@@ -16,7 +16,7 @@ export interface Clue {
   id: string;
   number: number;
   direction: Direction;
-  hints: [string, string, string];
+  hints: string[];
   revealedHintCount: number;
   answer: string;
   difficulty: Difficulty;
@@ -43,22 +43,26 @@ export interface GameState {
 }
 
 export const STORAGE_KEY = "crossword-club-game-v1";
-export const GRID_SIZE = 13;
+export const GRID_SIZE = 15;
 
 const entries: Omit<Clue, "number" | "status" | "revealed" | "revealedHintCount" | "attemptedTeamIds" | "allowRepeatAttempts" | "awardedTeamId" | "awardedPoints">[] = [
-  { id: "a-candle", direction: "Across", hints: ["This wax object has a wick that can be lit.", "People often put one on a birthday cake.", "It has six letters and begins with C."], answer: "CANDLE", difficulty: "Easy", points: 10, row: 0, col: 6 },
-  { id: "a-plane", direction: "Across", hints: ["This vehicle flies through the air using wings.", "Passengers board one at an airport.", "It has five letters and begins with P."], answer: "PLANE", difficulty: "Easy", points: 10, row: 2, col: 5 },
-  { id: "a-beef", direction: "Across", hints: ["This meat comes from a cow.", "It is often used for burgers or steak.", "It has four letters and begins with B."], answer: "BEEF", difficulty: "Easy", points: 10, row: 4, col: 6 },
-  { id: "a-banner", direction: "Across", hints: ["This long strip displays a message, symbol, or design.", "It may hang at an event or appear across a website.", "It has six letters and begins with B."], answer: "BANNER", difficulty: "Medium", points: 20, row: 6, col: 5 },
-  { id: "a-spice", direction: "Across", hints: ["This flavorful ingredient is added to food for seasoning.", "Pepper and cinnamon are examples.", "It has five letters and begins with S."], answer: "SPICE", difficulty: "Easy", points: 10, row: 8, col: 4 },
-  { id: "a-nurse", direction: "Across", hints: ["This healthcare professional cares for sick or injured people.", "They may work in a hospital or clinic.", "It has five letters and begins with N."], answer: "NURSE", difficulty: "Easy", points: 10, row: 10, col: 6 },
-  { id: "d-celebration", direction: "Down", hints: ["This is a joyful event held for a special reason.", "A party or ceremony can mark an important occasion.", "It has eleven letters and begins with C."], answer: "CELEBRATION", difficulty: "Hard", points: 30, row: 0, col: 6 },
-  { id: "d-eels", direction: "Down", hints: ["These long, slippery fish live in rivers or the sea.", "The word is the plural form of a fish called an eel.", "It has four letters and begins with E."], answer: "EELS", difficulty: "Easy", points: 10, row: 0, col: 11 },
-  { id: "d-elf", direction: "Down", hints: ["This small magical character appears in many folk stories.", "It is often shown with pointed ears.", "It has three letters and begins with E."], answer: "ELF", difficulty: "Easy", points: 10, row: 2, col: 9 },
-  { id: "d-eon", direction: "Down", hints: ["This word describes an extremely long period of time.", "Geologists use it for one of the largest divisions of Earth's history.", "It has three letters and begins with E."], answer: "EON", difficulty: "Medium", points: 20, row: 4, col: 8 },
-  { id: "d-range", direction: "Down", hints: ["This can mean a variety of things or the distance something reaches.", "A mountain chain can also be called this.", "It has five letters and begins with R."], answer: "RANGE", difficulty: "Medium", points: 20, row: 6, col: 10 },
-  { id: "d-ear", direction: "Down", hints: ["This body part helps you hear sounds.", "Most people have one on each side of the head.", "It has three letters and begins with E."], answer: "EAR", difficulty: "Easy", points: 10, row: 8, col: 8 },
-  { id: "d-sun", direction: "Down", hints: ["This star is at the center of our solar system.", "It gives Earth light and warmth.", "It has three letters and begins with S."], answer: "SUN", difficulty: "Easy", points: 10, row: 10, col: 9 },
+  { id: "a-candle", direction: "Across", hints: ["This wax object has a wick that can be lit.", "People often put one on a birthday cake.", "It has six letters and begins with C."], answer: "CANDLE", difficulty: "Easy", points: 10, row: 4, col: 4 },
+  { id: "a-plane", direction: "Down", hints: ["This vehicle flies through the air using wings.", "Passengers board one at an airport.", "It has five letters and begins with P."], answer: "PLANE", difficulty: "Easy", points: 10, row: 0, col: 9 },
+  { id: "a-beef", direction: "Down", hints: ["This meat comes from a cow.", "It is often used for burgers or steak.", "It has four letters and begins with B."], answer: "BEEF", difficulty: "Easy", points: 10, row: 9, col: 2 },
+  { id: "a-banner", direction: "Across", hints: ["This long strip displays a message, symbol, or design.", "It may hang at an event or appear across a website.", "It has six letters and begins with B."], answer: "BANNER", difficulty: "Medium", points: 20, row: 6, col: 1 },
+  { id: "a-spice", direction: "Across", hints: ["This flavorful ingredient is added to food for seasoning.", "Pepper and cinnamon are examples.", "It has five letters and begins with S."], answer: "SPICE", difficulty: "Easy", points: 10, row: 0, col: 8 },
+  { id: "a-nurse", direction: "Down", hints: ["This healthcare professional cares for sick or injured people.", "They may work in a hospital or clinic.", "It has five letters and begins with N."], answer: "NURSE", difficulty: "Easy", points: 10, row: 4, col: 6 },
+  { id: "d-celebration", direction: "Across", hints: ["This is a joyful event held for a special reason.", "A party or ceremony can mark an important occasion.", "It has eleven letters and begins with C."], answer: "CELEBRATION", difficulty: "Hard", points: 30, row: 8, col: 3 },
+  { id: "d-eels", direction: "Down", hints: ["These long, slippery fish live in rivers or the sea.", "The word is the plural form of a fish called an eel.", "It has four letters and begins with E."], answer: "EELS", difficulty: "Easy", points: 10, row: 11, col: 0 },
+  { id: "d-elf", direction: "Across", hints: ["This small magical character appears in many folk stories.", "It is often shown with pointed ears.", "It has three letters and begins with E."], answer: "ELF", difficulty: "Easy", points: 10, row: 12, col: 0 },
+  { id: "d-eon", direction: "Across", hints: ["This word describes an extremely long period of time.", "Geologists use it for one of the largest divisions of Earth's history.", "It has three letters and begins with E."], answer: "EON", difficulty: "Medium", points: 20, row: 6, col: 10 },
+  { id: "a-range", direction: "Across", hints: ["This can mean a variety of things or the distance something reaches.", "A mountain chain can also be called this.", "It has five letters and begins with R."], answer: "RANGE", difficulty: "Medium", points: 20, row: 2, col: 8 },
+  { id: "d-ear", direction: "Down", hints: ["This body part helps you hear sounds.", "Most people have one on each side of the head.", "It has three letters and begins with E."], answer: "EAR", difficulty: "Easy", points: 10, row: 8, col: 4 },
+  { id: "d-sun", direction: "Across", hints: ["This star is at the center of our solar system.", "It gives Earth light and warmth.", "It has three letters and begins with S."], answer: "SUN", difficulty: "Easy", points: 10, row: 14, col: 0 },
+  { id: "d-tegar", direction: "Down", hints: ["On the same team as one of the hosties", "Native Tambun", "Newcomer"], answer: "TEGAR", difficulty: "Easy", points: 10, row: 3, col: 2 },
+  { id: "d-ghozi", direction: "Down", hints: ["Math enthusiast", "Pres biggest fans", "Kinda cheap person"], answer: "GHOZI", difficulty: "Easy", points: 10, row: 4, col: 11 },
+  { id: "d-may", direction: "Down", hints: ["Most famous singer", "Song composer", "Dept head"], answer: "MAY", difficulty: "Easy", points: 10, row: 7, col: 9 },
+  { id: "a-melry", direction: "Across", hints: ["Selling submarine thing", "Whoose subscriber", "Bangka native", "Loudest female"], answer: "MELRY", difficulty: "Easy", points: 10, row: 10, col: 1 },
 ];
 
 function numberEntries(): Clue[] {

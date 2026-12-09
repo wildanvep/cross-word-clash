@@ -87,7 +87,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .crossword-paper { max-width: 720px; margin: 0 auto; background-color: #e9dfca; border: 1px solid #c2b49a; padding: clamp(12px, 2vw, 24px) clamp(12px, 3vw, 35px) 12px; box-shadow: 2px 3px 0 #c6b99f; position: relative; }
 .grid-heading { display: flex; justify-content: space-between; font-size: 9px; color: #6e6555; border-bottom: 1px solid #bfb299; padding-bottom: 8px; margin-bottom: 12px; }
 .grid-heading b { color: var(--burgundy); font-weight: 400; margin-left: 5px; }
-.crossword-grid { display: grid; grid-template-columns: repeat(13, minmax(18px, 1fr)); width: min(100%, 462px); aspect-ratio: 1; margin: 0 auto; background: transparent; gap: 0; }
+.crossword-grid { display: grid; grid-template-columns: repeat(15, minmax(18px, 1fr)); width: min(100%, 462px); aspect-ratio: 1; margin: 0 auto; background: transparent; gap: 0; }
 .grid-cell { min-width: 0; padding: 0; position: relative; border: 0; border-radius: 0; }
 .grid-cell.blocked { background: transparent; }
 .grid-cell.open { background: #f4ecd9; border: 1px solid #4b4438; cursor: pointer; }
@@ -315,7 +315,7 @@ kbd { border: 1px solid #c5b89f; border-radius: 2px; padding: 3px 5px; backgroun
 .confirm-dialog h2 { margin: 0 0 8px; font: 600 25px "Playfair Display", Georgia, serif; }
 .confirm-dialog > p:not(.eyebrow) { color: #756b5a; font: 13px/1.5 "Playfair Display", Georgia, serif; }
 .confirm-dialog > div { display: flex; justify-content: center; gap: 8px; margin-top: 19px; }
-.edit-dialog { text-align: left; }
+.edit-dialog { max-height: calc(100vh - 40px); overflow-y: auto; text-align: left; }
 .edit-dialog > .dialog-star, .edit-dialog > .eyebrow, .edit-dialog > h2 { display: block; text-align: center; }
 .edit-dialog textarea, .edit-dialog > input { display: block; width: 100%; border: 1px solid #c9bda7; background: #f6efdf; padding: 9px; color: var(--ink); font: 13px "Playfair Display", Georgia, serif; }
 .edit-dialog textarea { min-height: 76px; resize: vertical; }
@@ -757,7 +757,7 @@ kbd { border: 1px solid #e1def2; border-radius: 6px; background: #f4f2fb; color:
   .player-page .crossword-paper { padding: 4px 8px; }
   .player-page .grid-heading { margin-bottom: 2px; padding-bottom: 2px; font-size: 8px; }
   .player-page .crossword-grid {
-    grid-template-columns: repeat(13, minmax(0, 1fr));
+    grid-template-columns: repeat(15, minmax(0, 1fr));
     width: min(100%, 58vh, 620px);
     height: auto;
   }
