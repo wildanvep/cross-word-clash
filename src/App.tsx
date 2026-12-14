@@ -903,7 +903,14 @@ function HostPage(props: SharedProps & { completed: number; revealed: number; ma
                   </select>
                   <label className="point-input"><input type="number" min="0" step="1" value={clue.points} onChange={(event) => updateClue(clue.id, (entry) => ({ ...entry, points: Math.max(0, Math.trunc(Number(event.target.value)) || 0) }))} /><small>PTS</small></label>
                   <StatusTag status={clue.status} />
-                  <button className={`answer-toggle ${clue.revealed ? "visible" : ""}`} onClick={() => updateClue(clue.id, (entry) => ({ ...entry, revealed: !entry.revealed }))}>{clue.revealed ? clue.answer : "Reveal"}</button>
+                  <button
+                    className={`answer-toggle manager-answer ${clue.revealed ? "visible" : ""}`}
+                    title={`${clue.revealed ? "Unreveal" : "Reveal"} this answer to players`}
+                    aria-label={`${clue.revealed ? "Unreveal" : "Reveal"} answer for clue ${clue.number}`}
+                    onClick={() => updateClue(clue.id, (entry) => ({ ...entry, revealed: !entry.revealed }))}
+                  >
+                    {clue.answer}
+                  </button>
                   <button className="edit-clue" title={clue.status === "Correct" || clue.status === "Skipped" ? "Reset this clue before editing" : "Edit clue text and answer"} disabled={clue.status === "Correct" || clue.status === "Skipped"} onClick={() => startEditingClue(clue)}>Edit</button>
                   <button className="reset-clue" title="Reset clue result" onClick={() => resetClue(clue)} disabled={clue.status === "Unanswered" && !clue.revealed}>↺</button>
                 </div>

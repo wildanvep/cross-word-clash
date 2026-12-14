@@ -202,7 +202,7 @@ kbd { border: 1px solid #c5b89f; border-radius: 2px; padding: 3px 5px; backgroun
 .remove-team { border: 0; background: transparent; color: #9c786c; cursor: pointer; font-size: 16px; }
 .remove-team:disabled { opacity: .3; cursor: default; }
 .sub-count { margin-left: 6px; vertical-align: 2px; color: #928773; font: 8px "Special Elite", monospace; }
-.clue-manager-head, .manager-clue-row { display: grid; grid-template-columns: minmax(150px, 1fr) 76px 70px 78px 67px 34px 20px; gap: 7px; align-items: center; }
+.clue-manager-head, .manager-clue-row { display: grid; grid-template-columns: minmax(150px, 1fr) 76px 70px 78px minmax(86px, .8fr) 34px 20px; gap: 7px; align-items: center; }
 .clue-manager-head { padding: 7px 4px; border-top: 1px solid #cdbfa7; border-bottom: 1px solid #d9cdb8; color: #897f6d; font: 7px "Special Elite", monospace; letter-spacing: .07em; }
 .clue-manager-list { max-height: 480px; overflow: auto; }
 .manager-clue-row { padding: 6px 4px; min-height: 39px; border-bottom: 1px solid #e2d8c6; }
@@ -221,6 +221,7 @@ kbd { border: 1px solid #c5b89f; border-radius: 2px; padding: 3px 5px; backgroun
 .status-skipped { color: #7b6e59; background: #e8dfce; }
 .answer-toggle { min-width: 0; border: 1px solid #c3b69e; background: transparent; padding: 4px 3px; color: var(--burgundy); font: 8px "Special Elite", monospace; cursor: pointer; }
 .answer-toggle.visible { color: var(--forest); background: #e1e7d8; }
+.manager-answer { width: 100%; overflow-wrap: anywhere; line-height: 1.1; }
 .edit-clue { border: 1px solid #c3b69e; background: transparent; padding: 4px 3px; color: #756b59; font-size: 8px; cursor: pointer; }
 .reset-clue { border: 0; background: transparent; color: #8a806d; cursor: pointer; font-size: 15px; }
 .reset-clue:disabled { opacity: .25; cursor: default; }
@@ -328,7 +329,7 @@ kbd { border: 1px solid #c5b89f; border-radius: 2px; padding: 3px 5px; backgroun
   .host-columns { grid-template-columns: minmax(0, 1.3fr) minmax(300px, .9fr); }
   .table-head, .team-row { grid-template-columns: minmax(115px, 1.2fr) 54px 60px minmax(85px, 1fr) 12px; gap: 4px; }
   .score-buttons button { padding: 4px; }
-  .clue-manager-head, .manager-clue-row { grid-template-columns: minmax(115px, 1fr) 68px 58px 70px 56px 31px 16px; gap: 4px; }
+  .clue-manager-head, .manager-clue-row { grid-template-columns: minmax(115px, 1fr) 68px 58px 70px minmax(76px, .8fr) 31px 16px; gap: 4px; }
 }
 @media (max-width: 790px) {
   .app-shell { padding: 10px; }
@@ -372,7 +373,7 @@ kbd { border: 1px solid #c5b89f; border-radius: 2px; padding: 3px 5px; backgroun
   .record-cell { font-size: 9px; }
   .score-buttons button { padding: 4px 3px; font-size: 8px; }
   .clue-manager-head { display: none; }
-  .manager-clue-row { grid-template-columns: minmax(100px, 1fr) 68px 55px 46px 30px; gap: 4px; }
+  .manager-clue-row { grid-template-columns: minmax(64px, 1fr) 46px 38px minmax(58px, .8fr) 26px; gap: 3px; }
   .manager-clue-row .status-tag { display: none; }
   .manager-clue-row .reset-clue { display: none; }
   .manager-clue span { font-size: 9px; }
