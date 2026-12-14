@@ -43,7 +43,7 @@ export interface GameState {
 }
 
 export const STORAGE_KEY = "crossword-club-game-v1";
-export const GRID_SIZE = 17;
+export const GRID_SIZE = 23;
 
 const entries: Omit<Clue, "number" | "status" | "revealed" | "revealedHintCount" | "attemptedTeamIds" | "allowRepeatAttempts" | "awardedTeamId" | "awardedPoints">[] = [
   { id: "a-candle", direction: "Across", hints: ["This wax object has a wick that can be lit.", "People often put one on a birthday cake.", "It has six letters and begins with C."], answer: "CANDLE", difficulty: "Easy", points: 10, row: 1, col: 7 },
@@ -63,6 +63,14 @@ const entries: Omit<Clue, "number" | "status" | "revealed" | "revealedHintCount"
   { id: "d-ghozi", direction: "Across", hints: ["Math enthusiast", "Pres biggest fans", "Kinda cheap person"], answer: "GHOZI", difficulty: "Easy", points: 10, row: 13, col: 9 },
   { id: "d-may", direction: "Down", hints: ["Most famous singer", "Song composer", "Dept head"], answer: "MAYHERLAMBANG", difficulty: "Easy", points: 10, row: 0, col: 8 },
   { id: "a-melry", direction: "Across", hints: ["Selling submarine thing", "Whoose subscriber", "Bangka native", "Loudest female"], answer: "MELRY", difficulty: "Easy", points: 10, row: 5, col: 10 },
+  { id: "a-tiger", direction: "Across", hints: ["It is a large wild cat.", "Its orange coat has black stripes.", "It has five letters and starts with T."], answer: "TIGER", difficulty: "Hard", points: 30, row: 21, col: 4 },
+  { id: "a-rabbit", direction: "Down", hints: ["This small mammal is known for long ears.", "It hops and often eats leafy plants.", "It has six letters and starts with R."], answer: "RABBIT", difficulty: "Expert", points: 50, row: 12, col: 5 },
+  { id: "a-mango", direction: "Across", hints: ["This tropical fruit has a large flat pit.", "Its ripe flesh is juicy and often orange.", "It has five letters and starts with M."], answer: "MANGO", difficulty: "Easy", points: 10, row: 19, col: 5 },
+  { id: "a-orange", direction: "Down", hints: ["This citrus fruit is known for its bright peel.", "It can be squeezed into juice.", "It has six letters and starts with O."], answer: "ORANGE", difficulty: "Medium", points: 20, row: 17, col: 6 },
+  { id: "a-doctor", direction: "Across", hints: ["This professional helps people who are ill.", "They examine patients and may prescribe medicine.", "It has six letters and starts with D."], answer: "DOCTOR", difficulty: "Expert", points: 50, row: 17, col: 2 },
+  { id: "a-pilot", direction: "Down", hints: ["This professional flies aircraft.", "They work in a cockpit and follow a flight plan.", "It has five letters and starts with P."], answer: "PILOT", difficulty: "Medium", points: 20, row: 16, col: 9 },
+  { id: "a-lamp", direction: "Down", hints: ["This object provides light in a room.", "It may stand on a desk or hang from the ceiling.", "It has four letters and starts with L."], answer: "LAMP", difficulty: "Medium", points: 20, row: 11, col: 1 },
+  { id: "a-clock", direction: "Down", hints: ["This object tells the time.", "It may hang on a wall or be worn on a wrist.", "It has five letters and starts with C."], answer: "CLOCK", difficulty: "Hard", points: 30, row: 15, col: 3 },
 ];
 
 function numberEntries(): Clue[] {
