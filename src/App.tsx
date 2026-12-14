@@ -303,10 +303,10 @@ function App() {
     setState((current) => {
       const clue = current.clues.find((entry) => entry.id === selectedClue.id);
       const incorrectTeam = current.teams.find((team) => team.id === selectedTeam.id);
-      if (!clue || !incorrectTeam || clue.awardedTeamId || clue.status === "Correct" || clue.status === "Skipped" || (clue.attemptedTeamIds.includes(incorrectTeam.id) && !clue.allowRepeatAttempts)) return current;
+      if (!clue || !incorrectTeam || clue.awardedTeamId || clue.status === "Correct" || clue.status === "Skipped") return current;
       return {
         ...current,
-        selectedTeamId: current.teams.find((team) => team.id !== incorrectTeam.id && !clue.attemptedTeamIds.includes(team.id))?.id ?? incorrectTeam.id,
+        selectedTeamId: current.teams.find((team) => team.id !== incorrectTeam.id)?.id ?? incorrectTeam.id,
         teams: current.teams.map((team) => team.id === incorrectTeam.id
           ? { ...team, score: team.score - 2, incorrectCount: team.incorrectCount + 1 }
           : team),
@@ -314,7 +314,6 @@ function App() {
           ...entry,
           status: "Incorrect",
           revealedHintCount: 0,
-          attemptedTeamIds: entry.attemptedTeamIds.includes(incorrectTeam.id) ? entry.attemptedTeamIds : [...entry.attemptedTeamIds, incorrectTeam.id],
         } : entry),
         message: { type: "incorrect", text: "WRONG ANSWER — −2 POINTS", id: Date.now() },
       };
@@ -328,7 +327,7 @@ function App() {
     setState((current) => {
       const clue = current.clues.find((entry) => entry.id === selectedClue.id);
       const team = current.teams.find((entry) => entry.id === teamId);
-      if (!clue || !team || clue.awardedTeamId || clue.status === "Correct" || clue.status === "Skipped" || (clue.attemptedTeamIds.includes(teamId) && !clue.allowRepeatAttempts)) return current;
+      if (!clue || !team || clue.awardedTeamId || clue.status === "Correct" || clue.status === "Skipped") return current;
       return {
         ...current,
         selectedTeamId: teamId,
@@ -374,7 +373,6 @@ function App() {
       selectedTeamId: current.selectedTeamId === team.id ? current.teams.find((entry) => entry.id !== team.id)?.id ?? null : current.selectedTeamId,
       clues: current.clues.map((clue) => ({
         ...clue,
-        attemptedTeamIds: clue.attemptedTeamIds.filter((id) => id !== team.id),
         ...(clue.awardedTeamId === team.id ? { awardedTeamId: null, awardedPoints: null, status: "Unanswered" as const } : {}),
       })),
     }));
@@ -383,7 +381,7 @@ function App() {
   const resetClue = (clue: Clue) => {
     setState((current) => {
       const currentClue = current.clues.find((entry) => entry.id === clue.id);
-      if (!currentClue || (currentClue.status === "Unanswered" && !currentClue.revealed && currentClue.attemptedTeamIds.length === 0)) return current;
+      if (!currentClue || (currentClue.status === "Unanswered" && !currentClue.revealed)) return current;
       return {
         ...current,
         teams: current.teams.map((team) => team.id === currentClue.awardedTeamId
@@ -394,7 +392,6 @@ function App() {
           status: "Unanswered",
           awardedTeamId: null,
           awardedPoints: null,
-          attemptedTeamIds: [],
           revealedHintCount: 0,
           revealed: false,
         } : entry),
@@ -927,12 +924,8 @@ function HostPage(props: SharedProps & { completed: number; revealed: number; ma
             </div>
             <label className="field-label">ANSWERING TEAM</label>
             <select className="team-picker" value={state.selectedTeamId ?? ""} onChange={(event) => setState((current) => ({ ...current, selectedTeamId: event.target.value }))}>
-              {state.teams.map((team) => <option key={team.id} value={team.id} disabled={Boolean(selectedClue?.attemptedTeamIds.includes(team.id) && !selectedClue.allowRepeatAttempts)}>{team.name}{selectedClue?.attemptedTeamIds.includes(team.id) ? " — already tried" : ""}</option>)}
+              {state.teams.map((team) => <option key={team.id} value={team.id}>{team.name}</option>)}
             </select>
-            {selectedClue?.status === "Incorrect" && <div className="attempt-options">
-              {selectedClue.attemptedTeamIds.length > 0 && <small>ALREADY TRIED: {state.teams.filter((team) => selectedClue.attemptedTeamIds.includes(team.id)).map((team) => team.name).join(", ")}</small>}
-              <label><input type="checkbox" checked={selectedClue.allowRepeatAttempts} onChange={(event) => updateClue(selectedClue.id, (clue) => ({ ...clue, allowRepeatAttempts: event.target.checked }))} /> Allow repeat attempts</label>
-            </div>}
             <div className="clue-navigation"><button onClick={() => moveClue(-1)}>← Previous clue</button><button onClick={() => moveClue(1)}>Next clue →</button></div>
             <div className="answer-actions">
               <button className="correct-button" onClick={() => markCorrect()} disabled={!selectedClue || !selectedTeam || selectedClue.status === "Correct" || selectedClue.status === "Skipped"}>✓ Correct</button>
