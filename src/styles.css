@@ -339,7 +339,7 @@ kbd { border: 1px solid #c5b89f; border-radius: 2px; padding: 3px 5px; backgroun
   .editorial-note, .progress-stamp { display: none; }
   .host-side-column { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
   .host-side-column { order: -1; }
-  .control-card { grid-row: span 2; }
+  .control-card { grid-column: 1 / -1; grid-row: auto; width: 100%; min-width: 0; }
   .overview-item { flex-direction: column; align-items: start; }
 }
 @media (max-width: 560px) {
