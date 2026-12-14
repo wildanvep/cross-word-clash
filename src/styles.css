@@ -336,6 +336,9 @@ kbd { border: 1px solid #c5b89f; border-radius: 2px; padding: 3px 5px; backgroun
   .masthead { grid-template-columns: 1fr auto; row-gap: 13px; }
   .masthead-center { display: none; }
   .player-layout, .host-columns { grid-template-columns: 1fr; }
+  .host-main-column { display: flex; flex-direction: column; }
+  .host-main-column .clue-manager { order: 1; }
+  .host-main-column .team-card { order: 2; }
   .player-side { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; }
   .editorial-note, .progress-stamp { display: none; }
   .host-side-column { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
