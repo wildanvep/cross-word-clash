@@ -319,7 +319,7 @@ function App() {
           status: "Incorrect",
           revealedHintCount: 0,
         } : entry),
-        message: { type: "incorrect", text: "WRONG ANSWER — −2 POINTS", id: Date.now() },
+        message: { type: "incorrect", text: "WRONG ANSWER: −2 POINTS", id: Date.now() },
       };
     });
   };
@@ -339,7 +339,7 @@ function App() {
         teams: current.teams.map((entry) => entry.id === teamId
           ? { ...entry, score: entry.score + clue.points, correctCount: entry.correctCount + 1, completedClues: entry.completedClues + 1 }
           : entry),
-        clues: current.clues.map((entry) => entry.id === clue.id ? { ...entry, status: "Correct", awardedTeamId: teamId, awardedPoints: clue.points } : entry),
+        clues: current.clues.map((entry) => entry.id === clue.id ? { ...entry, status: "Correct", revealed: true, awardedTeamId: teamId, awardedPoints: clue.points } : entry),
         message: { type: "correct", text: `${team.name.toUpperCase()} +${clue.points} POINTS`, id: Date.now() },
       };
     });
