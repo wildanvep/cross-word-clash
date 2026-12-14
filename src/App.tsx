@@ -309,6 +309,7 @@ function App() {
       if (!clue || !incorrectTeam || clue.awardedTeamId || clue.status === "Correct" || clue.status === "Skipped") return current;
       return {
         ...current,
+        currentRound: current.currentRound + 1,
         selectedTeamId: current.teams.find((team) => team.id !== incorrectTeam.id)?.id ?? incorrectTeam.id,
         teams: current.teams.map((team) => team.id === incorrectTeam.id
           ? { ...team, score: team.score - 2, incorrectCount: team.incorrectCount + 1 }
@@ -333,6 +334,7 @@ function App() {
       if (!clue || !team || clue.awardedTeamId || clue.status === "Correct" || clue.status === "Skipped") return current;
       return {
         ...current,
+        currentRound: current.currentRound + 1,
         selectedTeamId: teamId,
         teams: current.teams.map((entry) => entry.id === teamId
           ? { ...entry, score: entry.score + clue.points, correctCount: entry.correctCount + 1, completedClues: entry.completedClues + 1 }
@@ -856,7 +858,6 @@ function HostPage(props: SharedProps & { completed: number; revealed: number; ma
           <div className="keyboard-hint"><span>⌘ LIVE CONTROLS</span><small><kbd>ENTER</kbd> correct <kbd>←</kbd><kbd>→</kbd> clues</small></div>
           <div className="host-quick-actions">
             <button className="host-start-button" onClick={toggleGame}>{state.gameStatus === "playing" ? "Ⅱ Pause" : state.gameStatus === "paused" ? "▶ Resume" : "▶ Start"}</button>
-            <div className="host-round-setting"><button aria-label="Previous round" onClick={() => setState((current) => ({ ...current, currentRound: Math.max(1, current.currentRound - 1) }))}>−</button><span>ROUND {String(state.currentRound).padStart(2, "0")}</span><button aria-label="Next round" onClick={() => setState((current) => ({ ...current, currentRound: current.currentRound + 1 }))}>+</button></div>
             <button className="host-finish-button" onClick={() => setConfirmAction("finish")}>Finish <span>→</span></button>
             <button className="host-reset-button" onClick={() => setConfirmAction("reset")}>Reset session</button>
           </div>
