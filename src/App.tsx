@@ -916,44 +916,39 @@ function HostPage(props: SharedProps & { completed: number; revealed: number; ma
             <div className="active-clue-card">
               <div className="active-clue-top"><span>ACTIVE CLUE</span><span>{selectedClue ? `${selectedClue.number} ${selectedClue.direction.toUpperCase()}` : "—"}</span></div>
               <div className="host-hint-list" aria-live="polite">
-                {!selectedClue && <p>Select a clue from the puzzle book.</p>}
-                {selectedClue && selectedClue.revealedHintCount === 0 && <p>Reveal each line here, then read it aloud to the players.</p>}
-                {selectedClue?.hints.slice(0, selectedClue.revealedHintCount).map((hint, index) => <p key={`${selectedClue.id}-${index}`}><b>{index + 1}.</b> {hint}</p>)}
+                {!selectedClue && <p className="host-hint-placeholder">Select a clue from the puzzle book.</p>}
+                {selectedClue?.hints.map((hint, index) => <p key={`${selectedClue.id}-${index}`}><b>{index + 1}.</b> {hint}</p>)}
               </div>
-              <button
-                className="next-hint-button"
-                disabled={!selectedClue || selectedClue.revealedHintCount >= selectedClue.hints.length}
-                onClick={() => selectedClue && updateClue(selectedClue.id, (clue) => ({ ...clue, revealedHintCount: Math.min(clue.hints.length, clue.revealedHintCount + 1) }))}
-              >
-                {!selectedClue ? "Select a clue" : selectedClue.revealedHintCount >= selectedClue.hints.length ? `All ${selectedClue.hints.length} lines shown` : `Show clue line ${selectedClue.revealedHintCount + 1} of ${selectedClue.hints.length}`}
-              </button>
+              <div className="active-answer-row">
+                <span>ANSWER</span>
+                <strong>{selectedClue?.answer ?? "—"}</strong>
+                <button
+                  className={`answer-toggle active-answer-reveal ${selectedClue?.revealed ? "visible" : ""}`}
+                  disabled={!selectedClue}
+                  onClick={() => selectedClue && updateClue(selectedClue.id, (clue) => ({ ...clue, revealed: !clue.revealed }))}
+                >
+                  {selectedClue?.revealed ? "Unreveal" : "Reveal answer"}
+                </button>
+              </div>
               <div className="active-clue-meta"><span>{selectedClue?.difficulty ?? "—"}</span><b>{selectedClue?.points ?? 0} <small>POINTS</small></b></div>
             </div>
-            <section className="live-clue-library" aria-label="Clues and answers">
-              <div className="live-clue-library-heading"><span>CLUES & ANSWERS</span><small>{state.clues.length} CLUES</small></div>
-              <div className="live-clue-list">
-                {state.clues.map((clue) => (
-                  <div className={`live-clue-row ${selectedClue?.id === clue.id ? "active" : ""}`} key={clue.id}>
-                    <button className="live-clue-select" onClick={() => chooseClue(clue)}>
-                      <b>{String(clue.number).padStart(2, "0")} {clue.direction === "Across" ? "→" : "↓"}</b>
-                      <span>{clue.hints[0]}</span>
-                    </button>
-                    <strong className="live-clue-answer">{clue.answer}</strong>
-                    <button
-                      className={`answer-toggle live-reveal-toggle ${clue.revealed ? "visible" : ""}`}
-                      aria-label={`${clue.revealed ? "Unreveal" : "Reveal"} answer for clue ${clue.number} to players`}
-                      onClick={() => updateClue(clue.id, (entry) => ({ ...entry, revealed: !entry.revealed }))}
-                    >
-                      {clue.revealed ? "Unreveal" : "Reveal"}
-                    </button>
-                  </div>
+            <fieldset className="answering-team-fieldset">
+              <legend className="field-label">ANSWERING TEAM</legend>
+              <div className="answering-team-list">
+                {state.teams.map((team) => (
+                  <label className={`answering-team-option ${state.selectedTeamId === team.id ? "selected" : ""}`} key={team.id}>
+                    <input
+                      type="radio"
+                      name="answering-team"
+                      value={team.id}
+                      checked={state.selectedTeamId === team.id}
+                      onChange={() => setState((current) => ({ ...current, selectedTeamId: team.id }))}
+                    />
+                    <span>{team.name}</span>
+                  </label>
                 ))}
               </div>
-            </section>
-            <label className="field-label">ANSWERING TEAM</label>
-            <select className="team-picker" value={state.selectedTeamId ?? ""} onChange={(event) => setState((current) => ({ ...current, selectedTeamId: event.target.value }))}>
-              {state.teams.map((team) => <option key={team.id} value={team.id}>{team.name}</option>)}
-            </select>
+            </fieldset>
             <div className="clue-navigation"><button onClick={() => moveClue(-1)}>← Previous clue</button><button onClick={() => moveClue(1)}>Next clue →</button></div>
             <div className="answer-actions">
               <button className="correct-button" onClick={() => markCorrect()} disabled={!selectedClue || !selectedTeam || selectedClue.status === "Correct" || selectedClue.status === "Skipped"}>✓ Correct</button>
