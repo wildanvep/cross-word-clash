@@ -44,12 +44,13 @@ function loadState(): GameState {
     let clues = defaults.clues.map((base) => {
       const savedClue = savedClues.get(base.id);
       if (!savedClue) return base;
-      const hints = Array.isArray(savedClue.hints)
+      const replacesLegacyEon = savedClue.answer === "EON";
+      const hints = !replacesLegacyEon && Array.isArray(savedClue.hints)
         && savedClue.hints.length === base.hints.length
         && savedClue.hints.every((hint) => typeof hint === "string" && hint.trim())
         ? savedClue.hints
         : base.hints;
-      const answer = typeof savedClue.answer === "string" && savedClue.answer.length === base.answer.length
+      const answer = !replacesLegacyEon && typeof savedClue.answer === "string" && savedClue.answer.length === base.answer.length
         ? savedClue.answer
         : base.answer;
       return {
@@ -61,6 +62,8 @@ function loadState(): GameState {
         row: base.row,
         col: base.col,
         hints,
+        difficulty: replacesLegacyEon ? base.difficulty : savedClue.difficulty ?? base.difficulty,
+        points: replacesLegacyEon ? base.points : savedClue.points ?? base.points,
         revealedHintCount: Number.isInteger(savedClue.revealedHintCount) ? savedClue.revealedHintCount! : 0,
         allowRepeatAttempts: savedClue.allowRepeatAttempts ?? false,
         awardedPoints: savedClue.awardedPoints ?? null,
@@ -590,6 +593,10 @@ function StatusTag({ status }: { status: ClueStatus }) {
 }
 
 function Crossword({ state, grid, selectedClue, chooseClue }: Pick<SharedProps, "state" | "grid" | "selectedClue" | "chooseClue">) {
+  const columns = [...grid.keys()].map((key) => Number(key.split(",")[1]));
+  const minCol = Math.min(...columns);
+  const maxCol = Math.max(...columns);
+  const columnCount = maxCol - minCol + 1;
   const activeCellSet = new Set<string>();
   if (selectedClue) {
     for (let index = 0; index < selectedClue.answer.length; index += 1) {
@@ -599,10 +606,10 @@ function Crossword({ state, grid, selectedClue, chooseClue }: Pick<SharedProps, 
   return (
     <div className="crossword-paper">
       <div className="grid-heading"><span>THE DAILY PUZZLE</span><span>NO. 001 <b>✦</b></span></div>
-      <div className="crossword-grid" role="grid" aria-label="Crossword puzzle">
-        {Array.from({ length: GRID_SIZE * GRID_SIZE }, (_, index) => {
-          const row = Math.floor(index / GRID_SIZE);
-          const col = index % GRID_SIZE;
+      <div className="crossword-grid" role="grid" aria-label="Crossword puzzle" style={{ gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))` }}>
+        {Array.from({ length: GRID_SIZE * columnCount }, (_, index) => {
+          const row = Math.floor(index / columnCount);
+          const col = minCol + index % columnCount;
           const key = `${row},${col}`;
           const cell = grid.get(key);
           if (!cell) return <div key={key} className="grid-cell blocked" role="gridcell" />;
