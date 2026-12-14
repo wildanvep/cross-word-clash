@@ -249,6 +249,17 @@ kbd { border: 1px solid #c5b89f; border-radius: 2px; padding: 3px 5px; backgroun
 .incorrect-button { background: #f0dfd7; border: 1px solid #c59c94; color: var(--burgundy); }
 .answer-actions .pass-button { grid-column: 1/-1; background: transparent; border: 1px solid #c7baa2; color: #766b58; padding: 6px; }
 .answer-actions button:disabled { opacity: .45; cursor: default; }
+.live-clue-library { margin-top: 12px; border-top: 1px solid #cdbfa7; }
+.live-clue-library-heading { display: flex; justify-content: space-between; padding: 8px 2px 5px; color: #837966; font: 8px "Special Elite", monospace; letter-spacing: .08em; }
+.live-clue-library-heading small { font-size: 7px; }
+.live-clue-list { max-height: min(28vh, 220px); overflow-y: auto; overscroll-behavior: contain; }
+.live-clue-row { display: grid; grid-template-columns: minmax(0, 1fr) max-content max-content; align-items: center; gap: 5px; min-height: 34px; padding: 3px 4px; border-bottom: 1px solid #e2d8c6; }
+.live-clue-row.active { background: #e7e1d0; }
+.live-clue-select { display: flex; align-items: baseline; gap: 6px; min-width: 0; border: 0; padding: 0; background: transparent; text-align: left; cursor: pointer; }
+.live-clue-select b { flex: 0 0 auto; color: var(--burgundy); font: 10px "Special Elite", monospace; }
+.live-clue-select span { overflow: hidden; color: #4c4438; font: 10px "Playfair Display", Georgia, serif; text-overflow: ellipsis; white-space: nowrap; }
+.live-clue-answer { color: var(--forest); font: 700 10px "DM Sans", sans-serif; letter-spacing: .05em; white-space: nowrap; }
+.live-reveal-toggle { min-width: 48px; }
 .host-score-card .card-heading { margin-bottom: 5px; }
 .mini-live { display: flex; gap: 5px; align-items: center; color: #887e6b; font: 7px "Special Elite", monospace; }
 .mini-live i { background: #9c3e3a; }
@@ -330,6 +341,7 @@ kbd { border: 1px solid #c5b89f; border-radius: 2px; padding: 3px 5px; backgroun
   .player-side { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; }
   .editorial-note, .progress-stamp { display: none; }
   .host-side-column { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+  .host-side-column { order: -1; }
   .control-card { grid-row: span 2; }
   .overview-item { flex-direction: column; align-items: start; }
 }

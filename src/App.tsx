@@ -929,6 +929,27 @@ function HostPage(props: SharedProps & { completed: number; revealed: number; ma
               </button>
               <div className="active-clue-meta"><span>{selectedClue?.difficulty ?? "—"}</span><b>{selectedClue?.points ?? 0} <small>POINTS</small></b></div>
             </div>
+            <section className="live-clue-library" aria-label="Clues and answers">
+              <div className="live-clue-library-heading"><span>CLUES & ANSWERS</span><small>{state.clues.length} CLUES</small></div>
+              <div className="live-clue-list">
+                {state.clues.map((clue) => (
+                  <div className={`live-clue-row ${selectedClue?.id === clue.id ? "active" : ""}`} key={clue.id}>
+                    <button className="live-clue-select" onClick={() => chooseClue(clue)}>
+                      <b>{String(clue.number).padStart(2, "0")} {clue.direction === "Across" ? "→" : "↓"}</b>
+                      <span>{clue.hints[0]}</span>
+                    </button>
+                    <strong className="live-clue-answer">{clue.answer}</strong>
+                    <button
+                      className={`answer-toggle live-reveal-toggle ${clue.revealed ? "visible" : ""}`}
+                      aria-label={`${clue.revealed ? "Unreveal" : "Reveal"} answer for clue ${clue.number} to players`}
+                      onClick={() => updateClue(clue.id, (entry) => ({ ...entry, revealed: !entry.revealed }))}
+                    >
+                      {clue.revealed ? "Unreveal" : "Reveal"}
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </section>
             <label className="field-label">ANSWERING TEAM</label>
             <select className="team-picker" value={state.selectedTeamId ?? ""} onChange={(event) => setState((current) => ({ ...current, selectedTeamId: event.target.value }))}>
               {state.teams.map((team) => <option key={team.id} value={team.id}>{team.name}</option>)}
