@@ -87,7 +87,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .crossword-paper { max-width: 720px; margin: 0 auto; background-color: #e9dfca; border: 1px solid #c2b49a; padding: clamp(12px, 2vw, 24px) clamp(12px, 3vw, 35px) 12px; box-shadow: 2px 3px 0 #c6b99f; position: relative; }
 .grid-heading { display: flex; justify-content: space-between; font-size: 9px; color: #6e6555; border-bottom: 1px solid #bfb299; padding-bottom: 8px; margin-bottom: 12px; }
 .grid-heading b { color: var(--burgundy); font-weight: 400; margin-left: 5px; }
-.crossword-grid { display: grid; grid-template-columns: repeat(15, minmax(18px, 1fr)); width: min(100%, 462px); aspect-ratio: 1; margin: 0 auto; background: transparent; gap: 0; }
+.crossword-grid { display: grid; grid-template-columns: repeat(17, minmax(18px, 1fr)); width: min(100%, 462px); aspect-ratio: 1; margin: 0 auto; background: transparent; gap: 0; }
 .grid-cell { min-width: 0; padding: 0; position: relative; border: 0; border-radius: 0; }
 .grid-cell.blocked { background: transparent; }
 .grid-cell.open { background: #f4ecd9; border: 1px solid #4b4438; cursor: pointer; }
@@ -348,7 +348,9 @@ kbd { border: 1px solid #c5b89f; border-radius: 2px; padding: 3px 5px; backgroun
   .player-toolbar { gap: 7px; font-size: 8px; }
   .toolbar-center { display: none; }
   .player-layout { padding-top: 19px; }
+  .puzzle-column { min-width: 0; }
   .player-side { display: block; }
+  .player-page .crossword-grid { grid-template-columns: repeat(17, minmax(0, 1fr)); }
   .clue-lists { gap: 9px; }
   .clue-copy { font-size: 10px; }
   .question-content { padding-bottom: 0; }
@@ -757,7 +759,7 @@ kbd { border: 1px solid #e1def2; border-radius: 6px; background: #f4f2fb; color:
   .player-page .crossword-paper { padding: 4px 8px; }
   .player-page .grid-heading { margin-bottom: 2px; padding-bottom: 2px; font-size: 8px; }
   .player-page .crossword-grid {
-    grid-template-columns: repeat(15, minmax(0, 1fr));
+    grid-template-columns: repeat(17, minmax(0, 1fr));
     width: min(100%, 58vh, 620px);
     height: auto;
   }

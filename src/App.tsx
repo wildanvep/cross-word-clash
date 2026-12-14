@@ -49,9 +49,13 @@ function loadState(): GameState {
         && savedClue.hints.every((hint) => typeof hint === "string" && hint.trim())
         ? savedClue.hints
         : base.hints;
+      const answer = typeof savedClue.answer === "string" && savedClue.answer.length === base.answer.length
+        ? savedClue.answer
+        : base.answer;
       return {
         ...base,
         ...savedClue,
+        answer,
         number: base.number,
         direction: base.direction,
         row: base.row,
@@ -298,18 +302,22 @@ function App() {
     if (!selectedClue || !selectedTeam) return;
     setState((current) => {
       const clue = current.clues.find((entry) => entry.id === selectedClue.id);
-      if (!clue || clue.awardedTeamId || clue.status === "Correct" || clue.status === "Skipped" || (clue.attemptedTeamIds.includes(selectedTeam.id) && !clue.allowRepeatAttempts)) return current;
+      const incorrectTeam = current.teams.find((team) => team.id === selectedTeam.id);
+      if (!clue || !incorrectTeam || clue.awardedTeamId || clue.status === "Correct" || clue.status === "Skipped" || (clue.attemptedTeamIds.includes(incorrectTeam.id) && !clue.allowRepeatAttempts)) return current;
+      const pointsLost = Math.min(2, Math.max(0, incorrectTeam.score));
       return {
         ...current,
-        selectedTeamId: current.teams.find((team) => team.id !== selectedTeam.id && !clue.attemptedTeamIds.includes(team.id))?.id ?? selectedTeam.id,
-        teams: current.teams.map((team) => team.id === selectedTeam.id ? { ...team, incorrectCount: team.incorrectCount + 1 } : team),
+        selectedTeamId: current.teams.find((team) => team.id !== incorrectTeam.id && !clue.attemptedTeamIds.includes(team.id))?.id ?? incorrectTeam.id,
+        teams: current.teams.map((team) => team.id === incorrectTeam.id
+          ? { ...team, score: Math.max(0, team.score - 2), incorrectCount: team.incorrectCount + 1 }
+          : team),
         clues: current.clues.map((entry) => entry.id === clue.id ? {
           ...entry,
           status: "Incorrect",
           revealedHintCount: 0,
-          attemptedTeamIds: entry.attemptedTeamIds.includes(selectedTeam.id) ? entry.attemptedTeamIds : [...entry.attemptedTeamIds, selectedTeam.id],
+          attemptedTeamIds: entry.attemptedTeamIds.includes(incorrectTeam.id) ? entry.attemptedTeamIds : [...entry.attemptedTeamIds, incorrectTeam.id],
         } : entry),
-        message: { type: "incorrect", text: "WRONG ANSWER — STEAL OPPORTUNITY", id: Date.now() },
+        message: { type: "incorrect", text: `WRONG ANSWER — −${pointsLost} POINT${pointsLost === 1 ? "" : "S"} · STEAL OPPORTUNITY`, id: Date.now() },
       };
     });
   };
@@ -926,7 +934,7 @@ function HostPage(props: SharedProps & { completed: number; revealed: number; ma
             <div className="clue-navigation"><button onClick={() => moveClue(-1)}>← Previous clue</button><button onClick={() => moveClue(1)}>Next clue →</button></div>
             <div className="answer-actions">
               <button className="correct-button" onClick={() => markCorrect()} disabled={!selectedClue || !selectedTeam || selectedClue.status === "Correct" || selectedClue.status === "Skipped"}>✓ Correct</button>
-              <button className="incorrect-button" onClick={recordIncorrect} disabled={!selectedClue || !selectedTeam || selectedClue.status === "Correct" || selectedClue.status === "Skipped"}>× Incorrect</button>
+              <button className="incorrect-button" onClick={recordIncorrect} disabled={!selectedClue || !selectedTeam || selectedClue.status === "Correct" || selectedClue.status === "Skipped"}>× Incorrect (−2)</button>
               <button className="pass-button" onClick={passClue} disabled={!selectedClue || selectedClue.status === "Correct" || selectedClue.status === "Skipped"}>Pass / skip</button>
             </div>
           </section>
