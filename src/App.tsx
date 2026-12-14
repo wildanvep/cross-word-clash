@@ -304,12 +304,11 @@ function App() {
       const clue = current.clues.find((entry) => entry.id === selectedClue.id);
       const incorrectTeam = current.teams.find((team) => team.id === selectedTeam.id);
       if (!clue || !incorrectTeam || clue.awardedTeamId || clue.status === "Correct" || clue.status === "Skipped" || (clue.attemptedTeamIds.includes(incorrectTeam.id) && !clue.allowRepeatAttempts)) return current;
-      const pointsLost = Math.min(2, Math.max(0, incorrectTeam.score));
       return {
         ...current,
         selectedTeamId: current.teams.find((team) => team.id !== incorrectTeam.id && !clue.attemptedTeamIds.includes(team.id))?.id ?? incorrectTeam.id,
         teams: current.teams.map((team) => team.id === incorrectTeam.id
-          ? { ...team, score: Math.max(0, team.score - 2), incorrectCount: team.incorrectCount + 1 }
+          ? { ...team, score: team.score - 2, incorrectCount: team.incorrectCount + 1 }
           : team),
         clues: current.clues.map((entry) => entry.id === clue.id ? {
           ...entry,
@@ -317,7 +316,7 @@ function App() {
           revealedHintCount: 0,
           attemptedTeamIds: entry.attemptedTeamIds.includes(incorrectTeam.id) ? entry.attemptedTeamIds : [...entry.attemptedTeamIds, incorrectTeam.id],
         } : entry),
-        message: { type: "incorrect", text: `WRONG ANSWER — −${pointsLost} POINT${pointsLost === 1 ? "" : "S"} · STEAL OPPORTUNITY`, id: Date.now() },
+        message: { type: "incorrect", text: "WRONG ANSWER — −2 POINTS", id: Date.now() },
       };
     });
   };
@@ -351,7 +350,7 @@ function App() {
   const adjustScore = (teamId: string, delta: number) => {
     setState((current) => ({
       ...current,
-      teams: current.teams.map((team) => team.id === teamId ? { ...team, score: Math.max(0, team.score + delta) } : team),
+      teams: current.teams.map((team) => team.id === teamId ? { ...team, score: team.score + delta } : team),
     }));
   };
 
@@ -388,7 +387,7 @@ function App() {
       return {
         ...current,
         teams: current.teams.map((team) => team.id === currentClue.awardedTeamId
-          ? { ...team, score: Math.max(0, team.score - (currentClue.awardedPoints ?? currentClue.points)), correctCount: Math.max(0, team.correctCount - 1), completedClues: Math.max(0, team.completedClues - 1) }
+          ? { ...team, score: team.score - (currentClue.awardedPoints ?? currentClue.points), correctCount: Math.max(0, team.correctCount - 1), completedClues: Math.max(0, team.completedClues - 1) }
           : team),
         clues: current.clues.map((entry) => entry.id === currentClue.id ? {
           ...entry,
@@ -875,7 +874,7 @@ function HostPage(props: SharedProps & { completed: number; revealed: number; ma
               {sortedTeams.map((team) => (
                 <div className={`team-row ${state.selectedTeamId === team.id ? "current-team" : ""}`} key={team.id}>
                   <div className="team-name-cell"><button className={`team-select-dot ${state.selectedTeamId === team.id ? "selected" : ""}`} aria-label={`Select ${team.name}`} onClick={() => setState((current) => ({ ...current, selectedTeamId: team.id }))} /><input value={team.name} onChange={(event) => changeTeamName(team.id, event.target.value)} aria-label="Team name" /><span className="selected-label">{state.selectedTeamId === team.id ? "UP" : ""}</span></div>
-                  <input className="score-edit" type="number" value={team.score} min="0" step="1" aria-label={`${team.name} score`} onChange={(event) => setState((current) => ({ ...current, teams: current.teams.map((entry) => entry.id === team.id ? { ...entry, score: Math.max(0, Math.trunc(Number(event.target.value)) || 0) } : entry) }))} />
+                  <input className="score-edit" type="number" value={team.score} step="1" aria-label={`${team.name} score`} onChange={(event) => setState((current) => ({ ...current, teams: current.teams.map((entry) => entry.id === team.id ? { ...entry, score: Math.trunc(Number(event.target.value)) || 0 } : entry) }))} />
                   <span className="record-cell">{team.correctCount}<small>✓</small> / {team.incorrectCount}<small>×</small></span>
                   <div className="score-buttons"><button onClick={() => adjustScore(team.id, 1)}>+1</button><button onClick={() => adjustScore(team.id, 5)}>+5</button><button onClick={() => adjustScore(team.id, -1)}>−1</button></div>
                   <button className="remove-team" title="Remove team" onClick={() => removeTeam(team)} disabled={state.teams.length < 2}>×</button>
@@ -930,7 +929,10 @@ function HostPage(props: SharedProps & { completed: number; revealed: number; ma
             <select className="team-picker" value={state.selectedTeamId ?? ""} onChange={(event) => setState((current) => ({ ...current, selectedTeamId: event.target.value }))}>
               {state.teams.map((team) => <option key={team.id} value={team.id} disabled={Boolean(selectedClue?.attemptedTeamIds.includes(team.id) && !selectedClue.allowRepeatAttempts)}>{team.name}{selectedClue?.attemptedTeamIds.includes(team.id) ? " — already tried" : ""}</option>)}
             </select>
-            {selectedClue?.status === "Incorrect" && <div className="steal-box"><strong>STEAL OPPORTUNITY</strong><span>Choose an eligible team; attempted teams are marked on the clue.</span>{selectedClue.attemptedTeamIds.length > 0 && <small>ALREADY TRIED: {state.teams.filter((team) => selectedClue.attemptedTeamIds.includes(team.id)).map((team) => team.name).join(", ")}</small>}<label><input type="checkbox" checked={selectedClue.allowRepeatAttempts} onChange={(event) => updateClue(selectedClue.id, (clue) => ({ ...clue, allowRepeatAttempts: event.target.checked }))} /> Allow a team to try this clue again</label></div>}
+            {selectedClue?.status === "Incorrect" && <div className="attempt-options">
+              {selectedClue.attemptedTeamIds.length > 0 && <small>ALREADY TRIED: {state.teams.filter((team) => selectedClue.attemptedTeamIds.includes(team.id)).map((team) => team.name).join(", ")}</small>}
+              <label><input type="checkbox" checked={selectedClue.allowRepeatAttempts} onChange={(event) => updateClue(selectedClue.id, (clue) => ({ ...clue, allowRepeatAttempts: event.target.checked }))} /> Allow repeat attempts</label>
+            </div>}
             <div className="clue-navigation"><button onClick={() => moveClue(-1)}>← Previous clue</button><button onClick={() => moveClue(1)}>Next clue →</button></div>
             <div className="answer-actions">
               <button className="correct-button" onClick={() => markCorrect()} disabled={!selectedClue || !selectedTeam || selectedClue.status === "Correct" || selectedClue.status === "Skipped"}>✓ Correct</button>

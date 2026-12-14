@@ -241,12 +241,10 @@ kbd { border: 1px solid #c5b89f; border-radius: 2px; padding: 3px 5px; backgroun
 .active-clue-meta small { font-size: 7px; }
 .field-label { display: block; margin: 12px 0 5px; color: #837966; font-size: 8px; }
 .team-picker { width: 100%; border: 1px solid #c7baa2; background: #f4ecd9; padding: 8px; color: #343027; font: 12px "Playfair Display", serif; }
-.steal-box { display: flex; flex-direction: column; gap: 4px; margin-top: 9px; padding: 8px; border-left: 3px solid var(--burgundy); background: #f0dfd6; color: var(--burgundy); }
-.steal-box strong { font: 9px "Special Elite", monospace; letter-spacing: .08em; }
-.steal-box span, .steal-box small { font-size: 9px; color: #765d54; }
-.steal-box small { font-family: "Special Elite", monospace; }
-.steal-box label { display: flex; align-items: center; gap: 5px; margin-top: 3px; color: #765d54; font-size: 9px; }
-.steal-box input { accent-color: var(--burgundy); }
+.attempt-options { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; color: #777694; font-size: 9px; }
+.attempt-options small { font: 8px "Nunito", sans-serif; }
+.attempt-options label { display: flex; align-items: center; gap: 5px; }
+.attempt-options input { accent-color: #7655d9; }
 .clue-navigation { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
 .clue-navigation button { border: 1px solid #c7baa2; background: transparent; padding: 6px 4px; color: #756b59; font-size: 9px; cursor: pointer; }
 .answer-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
@@ -459,7 +457,7 @@ kbd { border: 1px solid #c5b89f; border-radius: 2px; padding: 3px 5px; backgroun
   .active-clue-meta { padding-top: 5px; }
   .field-label { margin: 7px 0 3px; }
   .team-picker { padding: 5px 7px; }
-  .steal-box { gap: 3px; margin-top: 6px; padding: 6px; }
+  .attempt-options { gap: 3px; margin-top: 6px; }
   .clue-navigation { margin-top: 5px; }
   .clue-navigation button { padding: 4px; }
   .answer-actions { margin-top: 5px; gap: 4px; }
@@ -689,9 +687,6 @@ kbd { border: 1px solid #e1def2; border-radius: 6px; background: #f4f2fb; color:
 .active-clue-meta { border-color: #e1def2; color: #85839e; font-family: "Nunito", sans-serif; }
 .active-clue-meta b { color: #148675; }
 .field-label { color: #777694; font-family: "Nunito", sans-serif; font-weight: 800; }
-.steal-box { border: 0; border-left: 4px solid #fa806d; border-radius: 10px; background: #fff0eb; color: #d95552; }
-.steal-box span, .steal-box small, .steal-box label { color: #8d6562; }
-.steal-box input { accent-color: #fa806d; }
 .host-start-button, .start-game-button {
   border: 0;
   border-radius: 10px;
